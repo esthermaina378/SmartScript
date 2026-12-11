@@ -1,0 +1,143 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>SmartScript | Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+
+    <style>
+        .auth-logo {
+            width: 58px;
+            height: 58px;
+            background: #16820b;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 4px 10px rgba(22, 130, 11, 0.2);
+        }
+
+        .logo-letters {
+            position: relative;
+            width: 38px;
+            height: 38px;
+        }
+
+        .logo-letters span {
+            position: absolute;
+            color: white;
+            font-size: 31px;
+            font-weight: 800;
+            line-height: 1;
+            font-family: Arial, sans-serif;
+        }
+
+        .logo-letters span:first-child {
+            top: 0;
+            left: 0;
+        }
+
+        .logo-letters span:last-child {
+            bottom: 0;
+            right: 0;
+            opacity: 0.85;
+        }
+
+        .auth-title {
+            margin-bottom: 8px;
+        }
+
+        .auth-container {
+            margin-bottom: 0 !important;
+        }
+
+        .copyright-footer {
+            margin-top: 8px !important;
+            padding-top: 5px !important;
+            padding-bottom: 12px !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container auth-container">
+    <div class="auth-card">
+
+        <!-- SmartScript Logo -->
+        <div class="auth-logo">
+            <div class="logo-letters">
+                <span>S</span>
+                <span>S</span>
+            </div>
+        </div>
+
+        <h2 class="auth-title">SmartScript</h2>
+
+        <p class="auth-subtitle">
+            Welcome back! Sign in to continue.
+        </p>
+
+        {% if error %}
+            <div class="alert alert-danger">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" name="username"
+                       class="form-control"
+                       placeholder="Enter your username"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password"
+                       class="form-control"
+                       placeholder="Enter your password"
+                       required>
+            </div>
+
+            <button type="submit" class="auth-btn">
+                Login
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            Don't have an account?
+            <a href="{% url 'register' %}" class="auth-link">
+                Register here
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- Copyright Footer -->
+<footer class="text-center copyright-footer">
+    <p class="mb-1 fw-semibold" style="color: #333;">
+        &copy; {% now "Y" %} SmartScript. All Rights Reserved.
+    </p>
+
+    <small style="color: #0c0303">
+        Designed for intelligent assignment submission and assessment.
+    </small>
+</footer>
+
+</body>
+</html>

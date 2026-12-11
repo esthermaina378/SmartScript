@@ -1,0 +1,152 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>SmartScript | Student Assignments</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+
+<body>
+
+    <div class="container mt-5 mb-5">
+
+        <div class="card shadow p-4">
+
+            <h2 class="auth-title">Available Assignments</h2>
+
+            <p class="text-center text-muted">
+                View assignments provided by your lecturers.
+            </p>
+
+            <hr>
+
+            {% if assignments %}
+
+                {% for assignment in assignments %}
+
+                    <div class="card p-3 mb-4 border">
+
+                        <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                            <h4 class="text-success">
+                                {{ assignment.title }}
+                            </h4>
+
+                            {% if assignment.is_closed %}
+
+                                <span class="badge bg-danger">Closed</span>
+
+                            {% elif assignment.student_submission %}
+
+                                <span class="badge bg-success">Submitted</span>
+
+                            {% else %}
+
+                                <span class="badge bg-primary">Open</span>
+
+                            {% endif %}
+
+                        </div>
+
+                        <hr>
+
+                        <p>
+                            <strong>Instructions:</strong>
+                            {{ assignment.instructions }}
+                        </p>
+
+                        <p>
+                            <strong>Deadline:</strong>
+                            {{ assignment.deadline|date:"d M Y, H:i" }}
+                        </p>
+
+                        {% if assignment.is_closed %}
+
+                            <div class="alert alert-danger">
+                                This assignment is closed. Submissions are no longer accepted.
+                            </div>
+
+                        {% elif assignment.student_submission %}
+
+                            <div class="alert alert-success">
+                                You have submitted this assignment successfully!
+                            </div>
+
+                            <span class="badge bg-success">
+                                Submitted
+                            </span>
+
+                        {% else %}
+
+                            <a href="{% url 'submit_assignment' assignment.id %}"
+                               class="btn btn-success">
+                                Submit Handwritten Assignment
+                            </a>
+
+                        {% endif %}
+
+                        <hr>
+
+                        <h6>Assignment Questions</h6>
+
+                        {% for question in assignment.questions.all %}
+
+                            <div class="mb-3">
+
+                                <p>
+                                    <strong>Question {{ question.question_number }}:</strong>
+                                    {{ question.question_text }}
+                                </p>
+
+                                <p class="text-muted">
+                                    Marks: {{ question.marks }}
+                                </p>
+
+                            </div>
+
+                        {% empty %}
+
+                            <p>No questions have been added yet.</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="alert alert-info">
+                    No assignments are currently available.
+                </div>
+
+            {% endif %}
+
+            <div class="text-center mt-3">
+
+                <a href="{% url 'student_dashboard' %}"
+                   class="btn btn-success">
+                    Back to Dashboard
+                </a>
+
+                <a href="{% url 'logout' %}"
+                   class="btn btn-outline-success">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>SmartScript | Lecturer Submissions</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+
+<body>
+
+<div class="container mt-5 mb-5">
+
+    <div class="card shadow p-4">
+
+        <h2 class="auth-title">Student Submissions</h2>
+
+        <p class="text-center text-muted">
+            View assignments and student work submitted for marking.
+        </p>
+
+        <hr>
+
+        {% if assignments %}
+
+            {% for assignment in assignments %}
+
+                <div class="card p-3 mb-4">
+
+                    <h4 class="text-success">
+                        {{ assignment.title }}
+                    </h4>
+
+                    <p>
+                        <strong>Deadline:</strong>
+                        {{ assignment.deadline|date:"d M Y, H:i" }}
+                    </p>
+
+                    <hr>
+
+                    <h5>Submitted Students</h5>
+
+                    {% if assignment.submissions.all %}
+
+                        <div class="table-responsive">
+
+                            <table class="table table-bordered table-striped">
+
+                                <thead class="table-success">
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th>Registration Number</th>
+                                        <th>Submission Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    {% for submission in assignment.submissions.all %}
+
+                                        <tr>
+                                            <td>
+                                                {{ submission.student.get_full_name }}
+                                            </td>
+
+                                            <td>
+                                                {{ submission.student.registration_number }}
+                                            </td>
+
+                                            <td>
+                                                {{ submission.submitted_at|date:"d M Y, H:i" }}
+                                            </td>
+
+                                            <td>
+                                                <span class="badge bg-success">
+                                                    {{ submission.get_status_display }}
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <a href="{% url 'view_submission' submission.id %}"
+                                                   class="btn btn-sm btn-primary">
+                                                    View Submission
+                                                </a>
+                                            </td>
+                                        </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="alert alert-info">
+                            No students have submitted this assignment yet.
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="alert alert-info">
+                You have not created any assignments yet.
+            </div>
+
+        {% endif %}
+
+        <div class="text-center mt-3">
+
+            <a href="{% url 'lecturer_dashboard' %}"
+               class="btn btn-success">
+                Back to Dashboard
+            </a>
+
+            <a href="{% url 'logout' %}"
+               class="btn btn-outline-success">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
