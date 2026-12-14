@@ -31,7 +31,6 @@ class RegisterForm(UserCreationForm):
 
     class Meta:
         model = User
-
         fields = [
             'username',
             'first_name',
@@ -54,5 +53,9 @@ class RegisterForm(UserCreationForm):
                 'registration_number',
                 'Registration number is required for students.'
             )
+
+        # Store an empty lecturer registration number as NULL.
+        if not registration_number:
+            cleaned_data['registration_number'] = None
 
         return cleaned_data
